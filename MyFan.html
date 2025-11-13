@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stylized Fan</title>
+  <style>
+    body {
+      background: #eef2f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .fan-unit {
+      width: 160px;
+      height: 400px;
+      background: #ccc;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 20px;
+      position: relative;
+    }
+
+    /* Circular fan head */
+    .fan-head {
+      width: 120px;
+      height: 120px;
+      background: #fff;
+      border: 4px solid #333;
+      border-radius: 50%;
+      position: relative;
+      animation: spin 1s linear infinite;
+    }
+
+    /* Fan blades */
+    .blade {
+      width: 100px;
+      height: 6px;
+      background-color: #3498db;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: left center;
+    }
+
+    .blade:nth-child(1) {
+      transform: rotate(0deg) translateX(-50%);
+    }
+
+    .blade:nth-child(2) {
+      transform: rotate(120deg) translateX(-50%);
+    }
+
+    .blade:nth-child(3) {
+      transform: rotate(240deg) translateX(-50%);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Vertical connector strip */
+    .connector {
+      width: 10px;
+      height: 100px;
+      background: #888;
+      margin-top: 20px;
+    }
+
+    /* Decorative blue block */
+    .blue-block {
+      width: 40px;
+      height: 20px;
+      background: #3498db;
+      margin-top: 10px;
+      border-radius: 4px;
+    }
+
+    /* Bottom label */
+    .label {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 40px;
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #3498db;
+      font-weight: bold;
+      font-family: sans-serif;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="fan-unit">
+    <div class="fan-head">
+      <div class="blade"></div>
+      <div class="blade"></div>
+      <div class="blade"></div>
+    </div>
+    <div class="connector"></div>
+    <div class="blue-block"></div>
+    <div class="label">SWITCH ON/OFF</div>
+  </div>
+</body>
+</html>
